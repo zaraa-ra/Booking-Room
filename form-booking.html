@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Form Booking Baru | DGE PLN Icon Plus</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="dashboard-admin.css">
+    <link rel="stylesheet" href="form-booking.css">
+    <script>
+if (new URLSearchParams(window.location.search).get("modal") === "1") {
+    document.documentElement.classList.add("booking-modal-mode");
+}
+</script>
+</head>
+<body>
+<div class="app-layout">
+
+
+
+<aside class="sidebar" id="userSidebar">
+    <a href="dashboard.html" class="brand">
+        <strong class="brand-logo">
+            <img src="/img/DGE.png" alt="DGE">
+        </strong>
+        <span>
+            <b>Digitalisasi Enterprise</b>
+            <small>PLN Icon Plus</small>
+        </span>
+    </a>
+
+    <p class="nav-label">MENU UTAMA</p>
+
+    <nav>
+        <a href="dashboard.html" class="nav-link">
+            <span>▦</span>
+            <span>Dashboard</span>
+        </a>
+        <a href="booking-baru.html?from=user" class="nav-link active">
+            <span>▣</span>
+            <span>Booking Baru</span>
+        </a>
+        <a href="booking-saya.html" class="nav-link">
+            <span>▤</span>
+            <span>Booking Saya</span>
+        </a>
+    </nav>
+
+    <div class="connection">
+        <i id="userConnectionDot"></i>
+        <span>Sistem Booking Ruang Rapat</span>
+    </div>
+</aside>
+
+
+<aside class="sidebar" id="adminSidebar" style="display: none;">
+    <a href="dashboard-admin.html" class="brand">
+        <strong class="brand-logo">
+            <img src="/img/DGE.png" alt="DGE">
+        </strong>
+        <span>
+            <b>Digitalisasi Enterprise</b>
+            <small>PLN Icon Plus</small>
+        </span>
+    </a>
+
+    <p class="nav-label">MENU ADMIN</p>
+
+    <nav>
+        <a href="dashboard-admin.html" class="nav-link">
+            <span>▦</span>
+            <span>Dashboard</span>
+        </a>
+        <a href="booking-baru.html?from=admin" class="nav-link active">
+            <span>▣</span>
+            <span>Booking Ruang</span>
+        </a>
+        <a href="pengajuan-masuk.html" class="nav-link">
+            <span>▤</span>
+            <span>Pengajuan Masuk</span>
+        </a>
+        <a href="kalender-ruang.html" class="nav-link">
+            <span>▦</span>
+            <span>Kalender Ruang</span>
+        </a>
+        <a class="nav-link" href="jadwal-meeting.html">
+    <span>◷</span>
+    <span>Jadwal Meeting</span>
+</a>
+    </nav>
+
+    <div class="connection">
+        <i id="connectionDot"></i>
+        <span id="connectionText">Memeriksa koneksi...</span>
+    </div>
+</aside>
+
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="topbar-title">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+                <div>
+                    <h1>Booking Baru</h1>
+                    <p>Ajukan penggunaan ruang rapat</p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-button" id="notificationButton" aria-label="Notifikasi">🔔</button>
+                <button class="profile-button" id="profileButton">
+                    <span class="avatar" id="avatar">ZA</span>
+                    <span class="profile-details">
+                        <strong id="profileName">Pengguna</strong>
+                        <small id="profileEmail">Memuat akun...</small>
+                    </span>
+                    <span class="chevron">⌄</span>
+                </button>
+                <div class="profile-menu" id="profileMenu" hidden>
+                    <div class="profile-menu-heading">Akun Saya</div>
+                    <button id="profileInfoButton">Informasi Akun</button>
+                    <button id="logoutButton" class="logout-option">Keluar</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="form-page">
+            <section class="form-page-heading">
+                <h2>Form Booking Baru</h2>
+                <p>Lengkapi informasi jadwal dan kebutuhan rapat. Field bertanda * wajib diisi.</p>
+            </section>
+
+            <form id="bookingForm">
+
+                
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <h3>Jadwal &amp; Ruang</h3>
+                        <p>Tentukan waktu dan lokasi rapat.</p>
+                    </div>
+
+<div class="field">
+    <label for="room" id="roomLabel">
+        Ruang <span>*</span>
+    </label>
+
+    <select id="room" name="room" required>
+        <option value="">Pilih Ruangan</option>
+        <option value="Ruang Meeting AI Lab">Ruang Meeting AI Lab</option>
+        <option value="Ruang Meeting Lantai 12B">Ruang Meeting Lantai 12B</option>
+        <option value="Ruang Rapat Rokan Lt. 20, Tower Pertamax, Grha Pertamina">Ruang Rapat Rokan Lt. 20, Tower Pertamax, Grha Pertamina</option>
+        <option value="Ruang Rapat Merdeka">Ruang Rapat Merdeka</option>
+        <option value="Ruang Meeting Utama">Ruang Meeting Utama</option>
+        <option value="Ruang Diskusi Digital">Ruang Diskusi Digital</option>
+    </select>
+</div>
+
+                    <div class="field">
+                        <label>Tipe Rapat <span>*</span></label>
+                        <div class="type-select">
+                            <label>
+                                <input type="radio" name="meetingType" value="Offline" checked="checked">
+                                <span id="offlineLabel">Offline / Tatap Muka</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="meetingType" value="Online">
+                                <span id="onlineLabel">Online / Rapat Daring</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    
+
+<div class="booking-calendar-panel">
+    <div class="booking-calendar-heading">
+        <div>
+            <h4>Kalender Ketersediaan Ruangan</h4>
+            <p>Pilih tanggal untuk melihat ketersediaan ruang meeting.</p>
+        </div>
+
+        <button type="button" id="calendarTodayBtn" class="calendar-today-btn">
+            Hari Ini
+        </button>
+    </div>
+
+    <div class="booking-calendar-toolbar">
+        <button type="button" id="calendarPrev" aria-label="Bulan sebelumnya">‹</button>
+        <h3 id="bookingCalendarMonth">Memuat kalender...</h3>
+        <button type="button" id="calendarNext" aria-label="Bulan berikutnya">›</button>
+    </div>
+
+    <div class="booking-calendar-legend">
+        <span><i class="legend-green"></i> Tanggal tersedia</span>
+        <span><i class="legend-red"></i> Tanggal penuh</span>
+        <span><i class="legend-blue"></i> Tanggal dipilih</span>
+    </div>
+
+    <div class="booking-calendar-weekdays">
+        <div>Sen</div>
+        <div>Sel</div>
+        <div>Rab</div>
+        <div>Kam</div>
+        <div>Jum</div>
+        <div>Sab</div>
+        <div>Min</div>
+    </div>
+
+    <div id="bookingCalendarDays" class="booking-calendar-days"></div>
+
+    <div id="bookingCalendarInfo" class="booking-calendar-info">
+        Pilih tanggal untuk melihat ketersediaannya.
+    </div>
+</div>
+
+
+                    <div class="time-grid">
+                        <div class="field">
+                            <label for="bookingDate">Tanggal <span>*</span></label>
+                            <input type="date" id="bookingDate" name="bookingDate" required>
+                        </div>
+                        <div class="field">
+                            <label for="startTime">Jam Mulai <span>*</span></label>
+                            <input type="time" id="startTime" name="startTime" value="09:00" required>
+                        </div>
+                        <div class="field">
+                            <label for="endTime">Jam Selesai <span>*</span></label>
+                            <input type="time" id="endTime" name="endTime" value="10:30" required>
+                        </div>
+                    </div>
+
+                    <div class="availability-message available" id="availabilityMessage" role="status">
+                        <strong>✓ Periksa ketersediaan ruangan</strong>
+                        <small>Pilih ruangan dan jadwal untuk memeriksa ketersediaan.</small>
+                    </div>
+
+                    <div class="field" id="meetingLinkField" hidden>
+                        <label for="meetingLink">Tautan Rapat Online <span>*</span></label>
+                        <input id="meetingLink" name="meetingLink" placeholder="https://meet.google.com/...">
+                    </div>
+                </section>
+
+                
+                <section class="form-panel">
+                    <div class="panel-heading">
+                        <h3>Detail Rapat</h3>
+                        <p>Informasi ini akan tampil pada kalender dan notifikasi peserta.</p>
+                    </div>
+
+                    <div class="field">
+                        <label for="meetingTitle">Judul Rapat <span>*</span></label>
+                        <input type="text" id="meetingTitle" name="meetingTitle" placeholder="Masukkan judul rapat" maxlength="150" required>
+                    </div>
+
+
+<div class="field">
+    <label for="participantInput">Pihak <span>*</span></label>
+    <input type="text" id="participantInput" name="participant" placeholder="Masukkan nama atau email peserta" maxlength="150" autocomplete="off" required>
+</div>
+
+
+                    <div class="field">
+                        <label for="purpose">Keperluan <span>*</span></label>
+                        <textarea id="purpose" name="purpose" rows="3" maxlength="2000" placeholder="Jelaskan tujuan dan agenda rapat..." required></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="attachment">Lampiran</label>
+                        <div class="upload-box" id="uploadBox">
+                            <div class="upload-description">
+                                <span class="upload-icon">📩</span>
+                                <div>
+                                    <strong>Pilih file atau tarik ke area ini</strong>
+                                    <small>PDF, DOCX, XLSX, atau PPTX · Maksimum 10 MB</small>
+                                </div>
+                            </div>
+                            <label for="attachment" class="choose-file-button">Pilih File</label>
+                            <input type="file" id="attachment" name="attachment" accept=".pdf,.docx,.xlsx,.pptx" hidden>
+                        </div>
+                        <div id="fileInfo" class="file-info" hidden></div>
+                    </div>
+                </section>
+
+                <div class="form-message" id="formMessage" role="status" hidden></div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-button" id="cancelBooking">Batal</button>
+                    <button type="submit" class="submit-button" id="submitBooking">
+                        <span>➤</span> Submit Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="form-booking.js"></script>
+</body>
+</html>

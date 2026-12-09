@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Booking Baru | DGE PLN Icon Plus</title>
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="dashboard-admin.css">
+<link rel="stylesheet" href="booking-baru.css">
+</head>
+<body>
+<div class="app-layout">
+
+
+
+<aside class="sidebar" id="userSidebar">
+    <a href="dashboard.html" class="brand">
+        <strong class="brand-logo">
+            <img src="/img/DGE.png" alt="DGE">
+        </strong>
+        <span>
+            <b>Digitalisasi Enterprise</b>
+            <small>PLN Icon Plus</small>
+        </span>
+    </a>
+
+    <p class="nav-label">MENU UTAMA</p>
+
+    <nav>
+        <a href="dashboard.html" class="nav-link">
+            <span>▦</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="booking-baru.html?from=user" class="nav-link active">
+            <span>▣</span>
+            <span>Booking Baru</span>
+        </a>
+
+        <a href="booking-saya.html" class="nav-link">
+            <span>▤</span>
+            <span>Booking Saya</span>
+        </a>
+    </nav>
+
+    <div class="connection">
+        <i></i>
+        <span>Sistem Booking Ruang Rapat</span>
+    </div>
+</aside>
+
+  
+
+
+
+<aside class="sidebar" id="adminSidebar" style="display: none;">
+  <a class="brand" href="dashboard-admin.html">
+    <strong class="brand-logo">
+      <img src="/img/DGE.png" alt="DGE">
+    </strong>
+    <span>
+      <b>Digitalisasi Enterprise</b>
+      <small>PLN Icon Plus</small>
+    </span>
+  </a>
+
+  <p class="nav-label">MENU ADMIN</p>
+
+  <nav>
+    <a class="nav-link" href="dashboard-admin.html">
+      ▦ <span>Dashboard</span>
+    </a>
+    <a class="nav-link active" href="booking-baru.html?from=admin">
+      ▣ <span>Booking Ruang</span>
+    </a>
+    <a class="nav-link" href="pengajuan-masuk.html">
+      ▤ <span>Pengajuan Masuk</span>
+    </a>
+    <a class="nav-link" href="kalender-ruang.html">
+      ▦ <span>Kalender Ruang</span>
+    </a>
+    <a class="nav-link" href="jadwal-meeting.html">
+    <span>◷</span>
+    <span>Jadwal Meeting</span>
+</a>
+  </nav>
+
+  <div class="connection">
+    <i id="connectionDot"></i>
+    <span id="connectionText">Memeriksa koneksi...</span>
+  </div>
+</aside>
+
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="topbar-title">
+                <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+                <div>
+                    <h1>Booking Baru</h1>
+                    <p>Buat pengajuan booking ruang rapat</p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-button" id="notificationButton" aria-label="Notifikasi">🔔</button>
+                <button class="profile-button" id="profileButton">
+                    <span class="avatar" id="avatar">ZA</span>
+                    <span class="profile-details">
+                        <strong id="profileName">Pengguna</strong>
+                        <small id="profileEmail">Memuat akun...</small>
+                    </span>
+                    <span class="chevron">⌄</span>
+                </button>
+                <div class="profile-menu" id="profileMenu" hidden>
+                    <div class="profile-menu-heading">Akun Saya</div>
+                    <button id="profileInfoButton">Informasi Akun</button>
+                    <button id="logoutButton" class="logout-option">Keluar</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="booking-content">
+            <section class="page-heading">
+                <h2>Pilih Tipe Booking</h2>
+                <p>Pilih Offline atau Online sebelum melanjutkan ke Form Booking Baru.</p>
+            </section>
+
+            <div class="steps">
+                <div class="step active">
+                    <span>1</span>
+                    <strong>Tipe Booking</strong>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="stepTwo">
+                    <span>2</span>
+                    <strong>Form Booking Baru</strong>
+                </div>
+            </div>
+
+            <section class="type-section">
+                <h3>Tipe Booking <span>*</span></h3>
+
+                <div class="type-grid">
+                    <label class="type-card selected" id="offlineCard">
+                        <input type="radio" name="bookingType" value="Offline" checked="checked">
+                        <div class="type-card-heading">
+                            <span class="radio-look"></span>
+                            <div>
+                                <strong>Offline</strong>
+                                <small>Rapat tatap muka</small>
+                            </div>
+                            <span class="selected-label">Dipilih</span>
+                        </div>
+
+                        <p>
+                            Rapat dilaksanakan secara langsung di ruang rapat
+                            kantor bersama peserta yang hadir.
+                        </p>
+
+                        <div class="type-divider"></div>
+                        <ul>
+                            <li>Tentukan ruang sesuai kapasitas peserta.</li>
+                            <li>Lengkapi jadwal dan kebutuhan rapat.</li>
+                        </ul>
+                    </label>
+
+                    <label class="type-card" id="onlineCard">
+                        <input type="radio" name="bookingType" value="Online">
+                        <div class="type-card-heading">
+                            <span class="radio-look"></span>
+                            <div>
+                                <strong>Online</strong>
+                                <small>Rapat daring</small>
+                            </div>
+                            <span class="selected-label">Dipilih</span>
+                        </div>
+
+                        <p>
+                            Rapat dilaksanakan secara daring melalui platform
+                            konferensi video bersama peserta.
+                        </p>
+
+                        <div class="type-divider"></div>
+                        <ul>
+                            <li>Siapkan informasi akses atau tautan rapat.</li>
+                            <li>Lengkapi jadwal dan detail peserta.</li>
+                        </ul>
+                    </label>
+                </div>
+            </section>
+
+            <div class="next-info">
+                <strong>Langkah berikutnya</strong>
+                <p>
+                    Anda akan melanjutkan ke Form Booking Baru untuk mengisi
+                    jadwal, peserta, dan keperluan rapat. Booking belum diajukan
+                    pada tahap ini.
+                </p>
+            </div>
+
+            <div class="booking-actions">
+                <div class="selected-type-info">
+                    <span>Tipe booking dipilih</span>
+                    <strong id="selectedTypeText">Offline / Tatap Muka</strong>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="cancel-button" id="cancelButton">Batal</button>
+                    <button class="continue-button" id="continueButton">
+                        Lanjut ke Form Booking Baru <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="booking-baru.js"></script>
+</body>
+</html>

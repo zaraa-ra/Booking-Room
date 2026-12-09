@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Registrasi | Sistem Booking Ruang Rapat</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="page-container">
+
+        
+        <header class="header">
+
+            <a href="index.html" class="brand-dge">
+                <img src="/img/DGE.png" alt="Logo DGE" class="logo-dge">
+
+                <div class="dge-description">
+                    <strong>Digitalisasi Enterprise</strong>
+                    <span>PLN Icon Plus</span>
+                </div>
+            </a>
+
+            <div class="brand-pln">
+                <img src="/img/Icon Plus.png" alt="Logo PLN Icon Plus" class="logo-icon-plus">
+            </div>
+
+        </header>
+
+        
+        <main class="main-content">
+
+            <section class="login-card register-card">
+
+                <h1>Sistem Booking Ruang Rapat</h1>
+
+                <p class="welcome-text">Daftar Akun</p>
+
+                <form id="registerForm">
+
+                    
+                    <div class="form-group">
+
+
+<div class="form-group">
+    <label for="registerName">
+        Username
+    </label>
+
+    <div class="input-container">
+        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 21a7 7 0 0 1 14 0"/>
+        </svg>
+
+        <input type="text" id="registerName" name="full_name" placeholder="Masukkan Username" autocomplete="name" required>
+    </div>
+</div>
+
+                        <div class="input-container">
+
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="1.5"/>
+                                <path d="m4 7 8 6 8-6"/>
+                            </svg>
+
+                            <input type="email" id="registerEmail" name="email" placeholder="alamat email" autocomplete="email" required>
+
+                        </div>
+                    </div>
+
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">
+                            Kata Sandi
+                        </label>
+
+                        <div class="input-container">
+
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <rect x="5" y="10" width="14" height="11" rx="1.5"/>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                                <circle cx="12" cy="15" r="1"/>
+                                <path d="M12 16v2"/>
+                            </svg>
+
+                            <input type="password" id="registerPassword" name="password" placeholder="Buat kata sandi" autocomplete="new-password" minlength="8" required>
+
+                        </div>
+                    </div>
+
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">
+                            Konfirmasi Kata Sandi
+                        </label>
+
+                        <div class="input-container">
+
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <rect x="5" y="10" width="14" height="11" rx="1.5"/>
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                                <circle cx="12" cy="15" r="1"/>
+                                <path d="M12 16v2"/>
+                            </svg>
+
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Ulangi kata sandi" autocomplete="new-password" minlength="8" required>
+
+                        </div>
+                    </div>
+
+                    
+                    <div class="information">
+                        <span class="info-icon">ⓘ</span>
+
+                        <span>
+                            Akses hanya tersedia untuk karyawan yang telah
+                            terdaftar atau mendapat persetujuan administrator.
+                        </span>
+                    </div>
+
+                    
+                    <div class="register-submit">
+
+                        <button type="submit" class="login-button">
+
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>
+
+                            Daftar
+
+                        </button>
+
+                    </div>
+
+                    <div id="registerMessage" class="message" role="status" aria-live="polite">
+                    </div>
+
+                </form>
+
+            </section>
+
+            
+            <div class="register-text">
+                Sudah memiliki akun?
+                <a href="index.html">Masuk Sekarang</a>
+            </div>
+
+        </main>
+
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="register.js"></script>
+
+</body>
+</html>
