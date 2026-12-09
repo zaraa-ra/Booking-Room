@@ -28,11 +28,15 @@ function isSupabaseReady() {
 
 loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
-    const identifier = document.getElementById("email").value.trim();
+    const loginEmail = document.getElementById("email").value.trim().toLowerCase();
     const password = document.getElementById("password").value;
     clearMessage(loginMessage);
-    if (!identifier || !password) {
-        showMessage(loginMessage, "Silakan isi email/username dan kata sandi terlebih dahulu.");
+    if (!loginEmail || !password) {
+        showMessage(loginMessage, "Silakan isi email dan kata sandi terlebih dahulu.");
+        return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(loginEmail)) {
+        showMessage(loginMessage, "Masukkan alamat email dengan format yang valid.");
         return;
     }
     if (!isSupabaseReady()) {
@@ -43,17 +47,6 @@ loginForm.addEventListener("submit", async function(event) {
     if (submitButton) submitButton.disabled = true;
     try {
         showMessage(loginMessage, "Sedang memproses login...", "success");
-        let loginEmail = identifier;
-        if (!identifier.includes("@")) {
-            const {data: emailResult, error: lookupError} = await supabaseClient.rpc("get_email_by_username", {
-                p_username: identifier
-            });
-            if (lookupError) throw lookupError;
-            if (!emailResult) {
-                throw new Error("USERNAME_NOT_FOUND");
-            }
-            loginEmail = emailResult;
-        }
         const {data: data, error: error} = await supabaseClient.auth.signInWithPassword({
             email: loginEmail,
             password: password
@@ -85,10 +78,8 @@ loginForm.addEventListener("submit", async function(event) {
         }
     } catch (error) {
         console.error("Login Supabase gagal:", error);
-        let message = "Login gagal. Periksa email/username dan kata sandi.";
-        if (error.message === "USERNAME_NOT_FOUND") {
-            message = "Username tidak ditemukan.";
-        } else if (error.message?.toLowerCase().includes("email not confirmed")) {
+        let message = "Login gagal. Periksa email dan kata sandi.";
+        if (error.message?.toLowerCase().includes("email not confirmed")) {
             message = "Email belum diverifikasi. Periksa inbox email kamu.";
         } else if (error.message?.toLowerCase().includes("fetch") || error.message?.toLowerCase().includes("network")) {
             message = "Tidak dapat terhubung ke Supabase. Periksa koneksi.";
