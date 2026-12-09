@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Jadwal Meeting - DGE PLN Icon Plus</title>
+
+    <link rel="stylesheet" href="dashboard-admin.css">
+    <link rel="stylesheet" href="jadwal-meeting.css">
+</head>
+<body>
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="dashboard-admin.html">
+            <strong class="brand-logo">
+                <img src="/img/DGE.png" alt="DGE">
+            </strong>
+            <span>
+                <b>Digitalisasi Enterprise</b>
+                <small>PLN Icon Plus</small>
+            </span>
+        </a>
+
+        <p class="nav-label">MENU ADMIN</p>
+
+        <nav>
+            <a class="nav-link" href="dashboard-admin.html">
+                <span>▦</span><span>Dashboard</span>
+            </a>
+            <a class="nav-link" href="booking-baru.html?from=admin">
+                <span>▣</span><span>Booking Ruang</span>
+            </a>
+            <a class="nav-link" href="pengajuan-masuk.html">
+                <span>▤</span><span>Pengajuan Masuk</span>
+            </a>
+            <a class="nav-link" href="kalender-ruang.html">
+                <span>▦</span><span>Kalender Ruang</span>
+            </a>
+            <a class="nav-link active" href="jadwal-meeting.html">
+                <span>◷</span><span>Jadwal Meeting</span>
+            </a>
+        </nav>
+
+        <div class="connection">
+            <i id="connectionDot"></i>
+            <span id="connectionText">Memeriksa koneksi...</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <button class="mobile-menu" id="mobileMenu" type="button">
+                ☰
+            </button>
+
+            <div>
+                <h1>Jadwal Meeting</h1>
+                <p>Daftar booking ruang rapat yang telah disetujui.</p>
+            </div>
+
+            <div class="page-date" id="todayDate"></div>
+        </header>
+
+        <section class="schedule-card">
+            <div class="schedule-heading">
+                <h2>Jadwal Meeting Disetujui</h2>
+                <button id="refreshSchedule" type="button">
+                    Muat Ulang
+                </button>
+            </div>
+
+            <p id="scheduleMessage" role="status">
+                Memuat jadwal meeting...
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pemesan</th>
+                            <th>Judul Meeting</th>
+                            <th>Platform</th>
+                            <th>Breakout Room</th>
+                            <th>Waktu</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="scheduleTableBody">
+                        <tr>
+                            <td colspan="5">Memuat data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="jadwal-meeting.js"></script>
+</body>
+</html>
