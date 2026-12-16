@@ -29,7 +29,7 @@ const continueButton = document.getElementById("continueButton");
 
 const toast = document.getElementById("toast");
 
-const roomNames = [ "1. LANAP", "2. DEV 1", "2.1 IAM", "2.2 DIGITAL TWIN", "3.4 PSAK 71", "2.4 EMS", "2.5 GERBONG 1", "2.6 GERBONG", "2.7 DIGITAL SIGNATURE AGGREGATOR", "3. DEV 2", "3.1 EARSIP - ELARCH", "3.2 DASHBOARD KORPORAT", "3.3 WELCOME", "3.4 PNM", "3.5 GERBONG 3", "3.6 GERBONG 4", "3.7 GERBONG 5", "3.8 ANAPLAN", "3.9 ANAPLAN NP", "4. OPS", "4.1 OPS 2", "5. STD", "6. PLN", "7. EXTERNAL", "8.1 INTERVIEW 1", "8.2 INTERVIEW 2", "Room 20", "8.3 INTERVIEW 3" ];
+const roomNames = [ "0. DGE", "1.0. DEV 1", "1.1. GERBONG 1", "1.2. GERBONG 2", "1.3. GERBONG 7", "1.4. DEV 1 - EKSTERNAL 1", "1.5. DEV 1 - EKSTERNAL 2", "1.6. DEV 1 - EKSTERNAL 3", "2.0. DEV 2", "2.1. GERBONG 3", "2.2. GERBONG 4", "2.3. GERBONG 5", "2.4. GERBONG 6", "2.5. GERBONG ANAPLAN", "2.6. DEV 2 - EKSTERNAL 1", "2.7. DEV 2 - EKSTERNAL 2", "2.8. DEV 2 - EKSTERNAL 3", "3.0. OPS", "3.1. SUPPORT", "3.2. SYSTEM & SECURITY", "3.3. OPS - EKSTERNAL 1", "3.4. OPS - EKSTERNAL 2", "3.5. OPS - EKSTERNAL 3", "4.0. STD", "4.1. SEKTOR PUBLIK", "4.2. SEKTOR PLN", "4.3. AI & DATA", "4.4. STD - EKSTERNAL 1", "4.5. STD - EKSTERNAL 2", "4.6. STD - EKSTERNAL 3", "5.1. EKSTERNAL - NIHIWATU", "5.2. EKSTERNAL - MENGANTI", "5.3. EKSTERNAL - SERUNI", "5.4. EKSTERNAL - SADRANAN", "5.5. EKSTERNAL - WALAKIRI", "6.1. INTERVIEW 1", "6.2. INTERVIEW 2", "6.3. INTERVIEW 3" ];
 
 let selectedRooms = Number(sessionStorage.getItem("breakoutRooms")) || 0;
 
@@ -65,7 +65,7 @@ function renderRoomOptions() {
         radio.value = number;
         radio.checked = selectedRooms === number;
         radio.tabIndex = -1;
-        radio.setAttribute("aria-label", `${number} breakout room`);
+        radio.setAttribute("aria-label", roomNames[number - 1]);
         option.append(roomNumber, caption, radio);
         option.addEventListener("click", () => {
             selectedRooms = number;
@@ -85,12 +85,12 @@ function updateSelection() {
         option.setAttribute("aria-pressed", String(isSelected));
         option.querySelector("input").checked = isSelected;
     });
-    if (selectedRooms >= 1 && selectedRooms <= 28) {
-        selectedSummary.textContent = `Dipilih: ${selectedRooms} breakout room di Zoom`;
-        selectedCount.textContent = `${selectedRooms} breakout room`;
+    if (selectedRooms >= 1 && selectedRooms <= roomNames.length) {
+        selectedSummary.textContent = `Dipilih: ${roomNames[selectedRooms - 1]}`;
+        selectedCount.textContent = roomNames[selectedRooms - 1];
         continueButton.disabled = false;
     } else {
-        selectedSummary.textContent = "Pilih jumlah breakout room.";
+        selectedSummary.textContent = "Pilih breakout room.";
         selectedCount.textContent = "Belum dipilih";
         continueButton.disabled = true;
     }
